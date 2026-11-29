@@ -2,6 +2,10 @@
 
 This is the disaster. It has wheels now. Its name is Franta.
 
+**What you can do with it, no lab needed:** talk to a robot that writes its own programs, on a $10 chip, no cloud ·
+turn a dial into its head and watch the same sentence come out angrier · teach it a trick in a few minutes ·
+make a robot of your own (a plant, a lamp, anything) in your own language, in under a minute on a free Colab.
+
 <img src="franta.jpg" alt="Franta on the table" width="300"> <img src="robot.svg" alt="The robot, labelled with its pins" width="480">
 
 (How it started: I posted a 3M-parameter model that writes programs for a tiny screen, on a chip. Someone pointed out,
