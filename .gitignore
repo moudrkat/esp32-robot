@@ -15,3 +15,4 @@ firmware/robot/generated/model_dir
 firmware/robot/generated/headers_for
 model-teach/
 robots/*/data/
+.idea/

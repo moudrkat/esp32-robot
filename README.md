@@ -1,12 +1,12 @@
 # A robot with an LLM in its head
 
-I posted a 3M-parameter model that writes programs for a tiny screen, on a chip. Someone pointed out, fairly, that the
-small language was doing most of the work. I said I would test it on a small car robot, and to stay tuned for the
-disaster.
-
 This is the disaster. It has wheels now. Its name is Franta.
 
-![The robot, labelled with its pins](robot.svg)
+<img src="franta.jpg" alt="Franta on the table" width="300"> <img src="robot.svg" alt="The robot, labelled with its pins" width="480">
+
+(How it started: I posted a 3M-parameter model that writes programs for a tiny screen, on a chip. Someone pointed out,
+fairly, that the small language was doing most of the work. I said I would test it on a small car robot, and to stay
+tuned for the disaster.)
 
 You tell it *"yo buddy, go bonk the door lol"*. A 4M-parameter model **on the chip** writes a small program, and the
 chip runs it. No cloud, no server, no phone home. It is about as smart as a houseplant, but a well-behaved one:
@@ -18,8 +18,8 @@ out of its depth, it says *"can't do that"* and looks sad, which is more self-kn
 ## The new part: a door the words can't reach
 
 Besides words, the model has nine inputs that are **not words**: `angry tired scared happy cold caution child
-low_battery playful`, each a number from 0 to 1 added straight into its residual stream. A potentiometer sets one.
-So do its sensors: pick it up and it is scared.
+low_battery playful`, each a number from 0 to 1 added straight into its residual stream. A potentiometer will set one
+(not wired yet). Its sensors can too: picked up, it gets scared (once the motion sensor is on).
 
 | `angry` | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
 |---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ unless you set a password.
 there now is *"do the robot"*.
 
 ```
-./teach.sh                     # Franta learns them: under a minute on a GPU
+./teach.sh                     # Franta learns them: about a minute on my GPU, 3½ min on Colab's free T4
 MODEL=model-teach ./flash.sh
 ```
 
@@ -97,11 +97,12 @@ Not a car? A plant that complains, a lamp with opinions. Write its tricks into `
 language you like, then
 
 ```
-./mine.sh robots/plant         # a 1M-parameter model from nothing, only your tricks: 13 seconds on a GPU
+./mine.sh robots/plant         # a 1M-parameter model from nothing, only your tricks: 13 s on my GPU, 48 s on Colab
 MODEL=robots/plant/model ./flash.sh
 ```
 
-The plant in `robots/plant/` got 13 of 14 sentences it never saw right after 13 seconds of training, and refused to
+Three examples live in `robots/`: `plant` (English), `kytka` (a Czech plant) and `libuse` (a Czech lamp with
+opinions). The plant in `robots/plant/` got 13 of 14 sentences it never saw right after 13 seconds of training, and refused to
 wash the dishes. Refusing is a trick too: write one, in your language, or it will happily water you instead. Its parts are Franta's: servo, buzzer, screen, LEDs, rangefinder, thermometer, on your own pins.
 
 Will it run on the chip? `mine.sh` ends with the chip's C against PyTorch (`PASS`). The whole way, with the chip's
