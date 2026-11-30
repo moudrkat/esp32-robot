@@ -54,11 +54,10 @@ rounded the way the chip holds them, and it makes up its own dances. Each is goo
 SPEAK=cs ./flash.sh      # Czech; SPEAK=en goes back, the choice is remembered
 ```
 
-## Numbers, briefly
+## Honestly
 
-English, on 60 sentences someone else wrote and nobody trained toward: 45 right (the previous model 33). Czech: every
-sentence of its stage demo ran right on the chip; its own sealed 60 are still sealed. A bigger model did not help.
-Rewording the data with a bigger language model did not help either; the file stays in the repo, as a monument.
+The models aren't perfect yet: they don't generalise perfectly, and sometimes they guess wrong. That's exactly where
+you come in. It's a hobby project; better tricks, more wordings and new robots all make them better.
 
 ## Build it
 
