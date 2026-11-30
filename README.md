@@ -112,6 +112,18 @@ Will it run on the chip? `mine.sh` ends with the chip's C against PyTorch (`PASS
 own tokenizer and vocabulary as well, is `runtime/host_verify/chip_talk.c`: for the Czech plant it wrote the same
 programs as Python, sentence for sentence. On a board: not tried yet.
 
+## Your own part
+
+A fan, a relay, a pump: the model can only write calls it was trained on, so a new part is three small steps.
+
+1. **Teach the language the call.** Add it to `research/oled/lang.py` (the reference the training data is checked
+   against) and to `runtime/oled_lang.h` (the chip's interpreter, next to `arm`).
+2. **Wire it.** In `firmware/robot/car_io.h`, a pin and a few lines that do the thing, like `c_arm`.
+3. **Teach the model.** Tricks that use the call in `robots/<name>/tricks.jsonl`, then `./mine.sh robots/<name>`.
+   `PASS` at the end means the chip computes what you trained.
+
+Show it in Discussions: a new part is the best kind of pull request.
+
 ## Join in
 
 Made a robot of your own? Add it to `robots/` and open a pull request, or show it in the playground's

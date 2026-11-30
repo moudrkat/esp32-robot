@@ -17,7 +17,7 @@ potom motory. Kdykoli můžeš skončit a máš hotovou věc.
 
 **Elektronika**
 
-- [ ] deska ESP32-S3 s připojeným displejem (tak, jak je; teploměr odpoj, jeho piny budou potřebovat motory)
+- [ ] deska ESP32-S3 s připojeným displejem (když je teploměr z lekce 2 na pinech 4 a 5, odpoj ho: motory používají 4–7; na 18 a 8 může zůstat)
 - [ ] USB kabel k desce, datový
 - [ ] notebook s nabíječkou (nahrává se z něj a je na něm vidět, co robot píše)
 - [ ] nepájivé pole
@@ -28,7 +28,7 @@ potom motory. Kdykoli můžeš skončit a máš hotovou věc.
 - [ ] podvozek: 4 motory, 4 kola, obě desky, sloupky, šroubky
 - [ ] 2× ovladač motorů L9110S (H-můstek; malá červená destička se dvěma modrými svorkami)
 - [ ] dálkoměr (ultrazvukový, s nápisem RCWL-9610)
-- [ ] držák baterií se dvěma nabitými články 18650
+- [ ] držák na dva články 18650 **s výstupem 5 V (boost)**, články nabité. Dva články v sérii bez boostu dají až 8,4 V: nikdy do pinu 5V ani do serv
 
 **Na pájení**
 
@@ -46,11 +46,11 @@ potom motory. Kdykoli můžeš skončit a máš hotovou věc.
 
 ### Než začneš
 
-1. Odpoj teploměr od desky. Displej nech na pinech 18 a 8.
+1. Když je teploměr na pinech 4 a 5, odpoj ho (motory používají 4–7). Displej nech na pinech 18 a 8.
 2. Nahraj robota: `./flash.sh` ve složce repa.
 3. Pusť `python talk.py` a napiš `@auto 0`. Robot pak nečeká na čidla, která ještě nemá.
 
-Všechno se zapojuje **s odpojeným USB**. Na piny desky nikdy 5 V.
+Všechno se zapojuje **s odpojeným USB**. 5 V patří jen do pinu 5V, nikdy do signálového pinu (GPIO).
 
 ### Chod 1: hlas (10 minut, bez pájení)
 
@@ -191,7 +191,7 @@ go to the wall
 
 ## Než začneš
 
-**Díly:** ESP32-S3 N16R8, podvozek se 4 koly (LaskaKit, zhruba 255 × 150 mm, dvě patra), 2× L9110S, 3× servo SG90 a otočná základna, 2× HC-SR04 (RCWL-9610), LF-2, MPU6050, SHT40, OLED 0,96" I²C, NeoPixel 8×8, aktivní a pasivní bzučák, mikrofon KY-037, potenciometr 10k, 2× držák 18650 s nabíječkou a 5V boostem a 2 baterie, breadboard 830, dupont kabely.
+**Díly:** ESP32-S3 N16R8, podvozek se 4 koly (LaskaKit, zhruba 255 × 150 mm, dvě patra), 2× L9110S, 3× servo SG90 a otočná základna, 2× ultrazvukový RCWL-9610 (verze na 3,3 V; klasický HC-SR04 chce 5 V), LF-2, MPU6050, SHT40, OLED 0,96" I²C, NeoPixel 8×8, aktivní a pasivní bzučák, mikrofon KY-037, potenciometr 10k, 2× držák 18650 s nabíječkou a 5V boostem a 2 baterie, breadboard 830, dupont kabely.
 
 **Nástroje:** malý křížový šroubovák, nůžky, stahovací pásky, oboustranná páska, dřívko od nanuku, USB kabel k desce.
 
@@ -206,7 +206,7 @@ go to the wall
 > **Tři věci, bez kterých to nepojede**
 >
 > 1. **Všechny země (GND) dohromady:** oba držáky, deska, všechny moduly.
-> 2. **Do pinu desky nikdy 5 V.** Čidla napájej z 3,3 V.
+> 2. **Do signálového pinu (GPIO) nikdy 5 V.** Čidla napájej z 3,3 V; 5 V jen do pinu 5V a jen ze zdroje 5 V.
 > 3. **Motory, serva a oči z držáku A, deska z držáku B**, ať se deska při rozjezdu nerestartuje. Když je deska na USB v počítači, držák B vypni.
 
 ## Fáze 1: Jede a poslouchá

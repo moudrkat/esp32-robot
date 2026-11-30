@@ -17,7 +17,7 @@ can do something new), then the motors. You can stop at any point and have a fin
 
 **Electronics**
 
-- [ ] the ESP32-S3 board with the screen attached (unplug the thermometer; the motors need its pins)
+- [ ] the ESP32-S3 board with the screen attached (if the thermometer from lesson 2 is on pins 4 and 5, unplug it: the motors use 4–7; on 18 and 8 it can stay)
 - [ ] a USB cable for the board, a data one
 - [ ] a laptop and its charger (it flashes the board and shows what the robot writes)
 - [ ] a breadboard
@@ -28,7 +28,7 @@ can do something new), then the motors. You can stop at any point and have a fin
 - [ ] the chassis: 4 motors, 4 wheels, both plates, standoffs, screws
 - [ ] 2× L9110S motor driver (an H-bridge; a small red board with two blue screw terminals)
 - [ ] a rangefinder (ultrasonic, marked RCWL-9610)
-- [ ] a battery holder with two charged 18650 cells
+- [ ] a battery holder for two 18650 cells **with a 5 V output (a boost)**, cells charged. Two cells in series without a boost give up to 8.4 V: never into the 5V pin or the servos
 
 **For soldering**
 
@@ -46,11 +46,11 @@ can do something new), then the motors. You can stop at any point and have a fin
 
 ### Before you start
 
-1. Unplug the thermometer from the board. The screen stays on pins 18 and 8.
+1. If the thermometer is on pins 4 and 5, unplug it (the motors use 4–7). The screen stays on pins 18 and 8.
 2. Flash the robot: `./flash.sh` in the repo folder.
 3. Run `python talk.py` and type `@auto 0`. The robot then does not wait for senses it does not have yet.
 
-Wire everything **with USB unplugged**. Never 5 V on a board pin.
+Wire everything **with USB unplugged**. 5 V goes only to the board's 5V pin, never into a signal pin (GPIO).
 
 ### Course 1: a voice (10 minutes, no soldering)
 
@@ -159,7 +159,7 @@ Times are estimates for a first build, soldering not included. First-timers shou
 
 ## Before you start
 
-**Parts:** ESP32-S3 N16R8, a 4-wheel chassis (LaskaKit, about 255 × 150 mm, two decks), 2× L9110S, 3× SG90 servo and a pan base, 2× HC-SR04 (RCWL-9610), LF-2, MPU6050, SHT40, 0.96" I²C OLED, 8×8 NeoPixel, an active and a passive buzzer, KY-037 microphone, 10k potentiometer, 2× 18650 holder with charger and 5 V boost plus 2 cells, an 830 breadboard, dupont cables.
+**Parts:** ESP32-S3 N16R8, a 4-wheel chassis (LaskaKit, about 255 × 150 mm, two decks), 2× L9110S, 3× SG90 servo and a pan base, 2× RCWL-9610 ultrasonic (the 3.3 V kind; a classic HC-SR04 needs 5 V), LF-2, MPU6050, SHT40, 0.96" I²C OLED, 8×8 NeoPixel, an active and a passive buzzer, KY-037 microphone, 10k potentiometer, 2× 18650 holder with charger and 5 V boost plus 2 cells, an 830 breadboard, dupont cables.
 
 **Tools:** a small Phillips screwdriver, scissors, zip ties, double-sided tape, a popsicle stick, a USB cable for the board.
 
@@ -174,7 +174,7 @@ Times are estimates for a first build, soldering not included. First-timers shou
 > **Three things it won't run without**
 >
 > 1. **All grounds (GND) together:** both holders, the board, every module.
-> 2. **Never 5 V into a board pin.** Power the sensors from 3.3 V.
+> 2. **Never 5 V into a signal pin (GPIO).** Power the sensors from 3.3 V; only the 5V pin takes 5 V, and only from a 5 V source.
 > 3. **Motors, servos and eyes from holder A, the board from holder B**, so the board doesn't reset when the motors start. When the board is on USB to your computer, switch holder B off.
 
 ## Phase 1: Drives and listens
