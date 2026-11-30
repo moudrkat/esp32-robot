@@ -48,7 +48,7 @@ at least relatable.
 
 `model/` speaks English, `model-cs/` speaks Czech (no diacritics; the phone page strips them). They are not
 translations of each other: the Czech one got more data, twice the training, the second half of it on weights
-rounded the way the chip holds them, and it makes up its own dances. Each is good at something else.
+rounded the way the chip holds them, and it makes up its own dances. The English one is weaker for now; it is next in line for the better recipe.
 
 ```
 SPEAK=cs ./flash.sh      # Czech; SPEAK=en goes back, the choice is remembered
