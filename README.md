@@ -54,10 +54,10 @@ rounded the way the chip holds them, and it makes up its own dances. Each is goo
 SPEAK=cs ./flash.sh      # Czech; SPEAK=en goes back, the choice is remembered
 ```
 
-## Honestly
+## Still a bit silly
 
-The models aren't perfect yet: they don't generalise perfectly, and sometimes they guess wrong. That's exactly where
-you come in. It's a hobby project; better tricks, more wordings and new robots all make them better.
+Franta is small and sometimes guesses wrong. Want to make it smarter? Better tricks, more ways of asking, a new robot:
+jump in, it's a hobby project.
 
 ## Build it
 
