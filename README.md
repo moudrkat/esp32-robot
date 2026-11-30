@@ -112,6 +112,11 @@ Will it run on the chip? `mine.sh` ends with the chip's C against PyTorch (`PASS
 own tokenizer and vocabulary as well, is `runtime/host_verify/chip_talk.c`: for the Czech plant it wrote the same
 programs as Python, sentence for sentence. On a board: not tried yet.
 
+## Join in
+
+Made a robot of your own? Add it to `robots/` and open a pull request, or show it in the course's
+[Discussions](https://github.com/moudrkat/ai-in-your-hand/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What is where
 
 | | |
