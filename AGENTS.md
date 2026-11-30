@@ -1,7 +1,7 @@
 # For agents (Claude Code, Codex, Cursor, Copilot…)
 
 This is Franta: a robot car whose 4M-parameter language model runs on an ESP32-S3 and writes small programs the chip
-runs. It is lesson 4–6 of the course https://github.com/moudrkat/ai-in-your-hand (its AGENTS.md covers buying parts
+runs. It is steps 4–6 of the playground https://github.com/moudrkat/ai-in-your-hand (its AGENTS.md covers buying parts
 in the user's country). The user wants to build and understand, often with little hardware experience. Go one step
 at a time, wait for them to confirm each one, and invent nothing.
 
@@ -22,11 +22,11 @@ at a time, wait for them to confirm each one, and invent nothing.
 | test wires without the model | a line starting with `!`, e.g. `!tone(523, 200)` |
 | set an input | `@angry 0.6`, `@caution 1`, `@off` |
 | a model the user trained | `MODEL=robots/<name>/model ./flash.sh`; `MODEL=0` brings Franta back |
-| train a trick / own robot | `./teach.sh`, `./mine.sh robots/<name>` (GPU or Colab: see the course's colab.ipynb, not a laptop CPU for teach.sh) |
+| train a trick / own robot | `./teach.sh`, `./mine.sh robots/<name>` (GPU or Colab: see the playground's colab.ipynb, not a laptop CPU for teach.sh) |
 
 ## Wiring
 
-`GUIDE.md` has a table for every course and phase, and a test line to paste after each. Wire with USB unplugged,
+`GUIDE.md` has a table for every recipe course and phase, and a test line to paste after each. Wire with USB unplugged,
 never 5 V into a board pin, all grounds together. A black screen after a program that draws nothing is not a fault:
 check with `!clear()\ntext(30, 28, "x")`.
 

@@ -7,5 +7,5 @@ what it answered (a photo or video is welcome). Then open a pull request. Honest
 Firmware, interpreter or training changes: keep `./flash.sh`, `./mine.sh` and `./teach.sh` working, run the check at
 the end of `mine.sh` (`PASS: C matches PyTorch`), and say what you measured.
 
-Questions, ideas and robots in progress: [Discussions in the course repo](https://github.com/moudrkat/ai-in-your-hand/discussions).
-More in the course's [CONTRIBUTING](https://github.com/moudrkat/ai-in-your-hand/blob/main/CONTRIBUTING.md). MIT licence.
+Questions, ideas and robots in progress: [Discussions in the playground](https://github.com/moudrkat/ai-in-your-hand/discussions).
+More in the playground's [CONTRIBUTING](https://github.com/moudrkat/ai-in-your-hand/blob/main/CONTRIBUTING.md). MIT licence.

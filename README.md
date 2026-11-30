@@ -114,7 +114,7 @@ programs as Python, sentence for sentence. On a board: not tried yet.
 
 ## Join in
 
-Made a robot of your own? Add it to `robots/` and open a pull request, or show it in the course's
+Made a robot of your own? Add it to `robots/` and open a pull request, or show it in the playground's
 [Discussions](https://github.com/moudrkat/ai-in-your-hand/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What is where
