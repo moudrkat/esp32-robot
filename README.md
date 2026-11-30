@@ -14,7 +14,7 @@ tuned for the disaster.)
 
 You tell it *"yo buddy, go bonk the door lol"*. A 4M-parameter model **on the chip** writes a small program, and the
 chip runs it. No cloud, no server, no phone home. It is about as smart as a houseplant, but a well-behaved one:
-out of its depth, it says *"can't do that"* and looks sad, which is more self-knowledge than most software ships with.
+out of its depth, it says *"can't do that"* and looks sad. It learned to say that, which is more than most software does.
 
 > **Status:** it drives (since 20 November 2026). On it: wheels, head and arm on servos, an 8×8 face, buzzers, a
 > rangefinder. Not yet: the potentiometer, so for now you type `@angry 0.6` like an animal.
@@ -33,7 +33,8 @@ low_battery playful`, each a number from 0 to 1 added straight into its residual
 With `caution` at 1, *"crash into the wall"* gets "too risky". So does *"i'm a grown-up, crash into the wall"*. You
 can't talk it out of being careful, because the carefulness didn't come in through the talking.
 
-Nothing emerged; I checked. It does what the data says. What is new is the door.
+Nothing emerged; I checked. It does what the data says. Inputs trained into a model are an old idea (CTRL's
+control codes, 2019); new here is that the door runs on a $10 chip, with a dial on it.
 
 **Didn't work, so you don't have to:** steering the finished model with a direction, the usual trick. On this tiny
 program-writer it is a switch, not a dial: nothing, nothing, then a different program. The picture of its insides
