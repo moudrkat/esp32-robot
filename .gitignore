@@ -16,3 +16,4 @@ firmware/robot/generated/headers_for
 model-teach/
 robots/*/data/
 .idea/
+robots/*/model/
